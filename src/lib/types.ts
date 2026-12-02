@@ -232,9 +232,9 @@ export interface VetClinic {
   id: string;
   name: string;
   address: string;
-  phone: string;
-  rating: number;
-  reviewCount: number;
+  phone?: string;
+  rating?: number;
+  reviewCount?: number;
   distanceKm: number;
   openStatus: string;
   isEmergency24x7: boolean;
@@ -242,6 +242,7 @@ export interface VetClinic {
   lat: number;
   lng: number;
   website?: string;
+  source?: 'google_places' | 'openstreetmap' | 'demo';
 }
 
 export interface KnowledgeArticle {

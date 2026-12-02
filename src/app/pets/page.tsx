@@ -36,6 +36,24 @@ export default function PetsPage() {
         </div>
 
         {/* Pets Grid */}
+        {pets.length === 0 ? (
+          <FloatingCard className="p-10 text-center space-y-4">
+            <div className="text-4xl">🐾</div>
+            <h3 className="text-lg font-black text-slate-900 dark:text-white">
+              No Pets Added Yet
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+              Create a profile for your dog, cat, rabbit, or other companion to begin tracking health records, vaccines, meals, and local clinics.
+            </p>
+            <Link
+              href="/pets/new"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Your First Pet</span>
+            </Link>
+          </FloatingCard>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pets.map((pet) => {
             const isActive = pet.id === activePetId;
@@ -153,6 +171,7 @@ export default function PetsPage() {
             );
           })}
         </div>
+        )}
       </div>
     </div>
   );

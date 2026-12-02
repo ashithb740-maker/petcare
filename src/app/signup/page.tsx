@@ -10,7 +10,7 @@ import FloatingCard from '@/components/ui/FloatingCard';
 
 export default function SignUpPage() {
   const router = useRouter();
-  const { loginDemoUser, updateProfile } = usePetCare();
+  const { startFresh } = usePetCare();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,11 +27,10 @@ export default function SignUpPage() {
     setLoading(true);
 
     if (!supabase) {
-      // Demo mode
-      updateProfile({ full_name: fullName, email });
-      loginDemoUser();
-      setSuccessMsg('Demo account initialized! Redirecting to dashboard...');
-      setTimeout(() => router.push('/dashboard'), 1000);
+      // Real user local account mode
+      startFresh({ full_name: fullName, email });
+      setSuccessMsg('Account created! Taking you to add your first real pet...');
+      setTimeout(() => router.push('/dashboard'), 900);
       return;
     }
 

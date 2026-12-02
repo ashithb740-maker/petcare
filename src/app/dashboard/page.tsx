@@ -35,28 +35,59 @@ export default function DashboardPage() {
     careScore, 
     vaccinations, 
     appointments, 
-    reminders 
+    reminders,
+    isDemoMode,
+    startFresh,
+    restoreDemoData,
+    profile
   } = usePetCare();
 
   if (!activePet) {
     return (
-      <div className="flex-1 flex items-center justify-center p-8 text-center">
-        <FloatingCard className="max-w-md p-8">
-          <div className="text-4xl mb-3">🐾</div>
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
-            No pet selected
-          </h2>
-          <p className="text-xs text-slate-500 mb-6">
-            Get started by adding your first pet or exploring our demo pets.
-          </p>
-          <Link
-            href="/pets/new"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-md"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add Pet</span>
-          </Link>
-        </FloatingCard>
+      <div className="flex-1 flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 gap-6">
+        <Sidebar />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 text-center">
+          <FloatingCard glow className="max-w-lg p-8 sm:p-10 space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-tr from-emerald-500 to-sky-500 flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/25">
+              🐾
+            </div>
+            <div className="space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+                Real User Workspace Ready
+              </span>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                Welcome to PetCare{profile.full_name && profile.full_name !== 'Pet Parent' ? `, ${profile.full_name.split(' ')[0]}` : ''}!
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Add your first pet to begin tracking everyday wellness, vaccinations, medications, weight history, and nearby veterinary clinics.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Link
+                href="/pets/new"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all hover:scale-105"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Your First Pet</span>
+              </Link>
+              <Link
+                href="/vets"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs transition-all"
+              >
+                <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <span>Find Nearby Vets</span>
+              </Link>
+            </div>
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button
+                onClick={restoreDemoData}
+                className="text-[11px] font-semibold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 underline"
+              >
+                Or load sample demo pets (Bruno, Luna & Coco) to explore
+              </button>
+            </div>
+          </FloatingCard>
+        </div>
       </div>
     );
   }
@@ -82,6 +113,32 @@ export default function DashboardPage() {
 
       {/* Main Dashboard Content */}
       <div className="flex-1 min-w-0 space-y-6">
+        {/* Demo-to-Real Switch Banner */}
+        {isDemoMode && (
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-emerald-50 dark:from-amber-950/40 dark:to-emerald-950/40 border border-amber-200/80 dark:border-amber-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-slate-800 dark:text-slate-100">
+              <span className="font-extrabold">👋 Sample Demo Mode:</span>{' '}
+              <span className="text-slate-600 dark:text-slate-300">
+                You are currently previewing Bruno, Luna &amp; Coco. Ready to use your own real profile and pets?
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/vets"
+                className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-50 transition-colors"
+              >
+                📍 Find Real Vets
+              </Link>
+              <button
+                onClick={() => startFresh()}
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all"
+              >
+                Start with My Own Pets
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Top Greeting Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>

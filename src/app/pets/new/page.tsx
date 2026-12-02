@@ -29,8 +29,8 @@ export default function NewPetPage() {
   const [allergies, setAllergies] = useState('');
   const [surgeries, setSurgeries] = useState('');
   const [medications, setMedications] = useState('');
-  const [vetName, setVetName] = useState('Dr. Sarah Jenkins');
-  const [vetClinic, setVetClinic] = useState('Paws & Claws Veterinary Hospital');
+  const [vetName, setVetName] = useState('');
+  const [vetClinic, setVetClinic] = useState('');
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
 

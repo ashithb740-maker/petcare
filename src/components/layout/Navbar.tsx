@@ -18,7 +18,7 @@ import {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { user, profile, isDemoMode, logout, loginDemoUser } = usePetCare();
+  const { user, profile, isDemoMode, dataMode, logout, loginDemoUser } = usePetCare();
   const { theme, toggleTheme } = useTheme();
 
   // If on landing page, show simpler navbar
@@ -54,15 +54,25 @@ export default function Navbar() {
 
         {/* Right Action Icons & Controls */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Demo Mode Badge */}
-          {isDemoMode && (
-            <div 
-              title="Running in local preview mode with full interactive data. Connect Supabase via .env.local to persist directly."
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold select-none"
+          {/* Data Mode Badge */}
+          {isDemoMode ? (
+            <Link
+              href="/profile"
+              title="Viewing sample demo pets. Click to switch to your own real pet data."
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-500/25 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Demo Mode</span>
-            </div>
+            </Link>
+          ) : (
+            <Link
+              href="/profile"
+              title={dataMode === 'supabase' ? 'Synced with Supabase PostgreSQL' : 'Saved locally for your real pets'}
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{dataMode === 'supabase' ? 'Live Cloud' : 'My Pet Data'}</span>
+            </Link>
           )}
 
           {/* Emergency Fast Action */}
